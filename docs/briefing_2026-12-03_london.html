@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Briefing — Thursday, December 03, 2026</title>
+<style>
+:root {
+  --bg:       #0d1117;
+  --panel:    #161b22;
+  --border:   #30363d;
+  --text:     #e6edf3;
+  --muted:    #8b949e;
+  --green:    #4ade80;
+  --red:      #f87171;
+  --yellow:   #fbbf24;
+  --blue:     #60a5fa;
+  --purple:   #c084fc;
+  --accent:   #1f6feb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px; line-height: 1.5;
+}
+.header {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-left h1 { font-size: 20px; font-weight: 700; color: var(--blue); letter-spacing: 0.5px; }
+.header-left .subtitle { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.header-right { text-align: right; }
+.session-countdown {
+  font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid var(--accent); color: var(--blue);
+}
+.tag-gen { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.container { max-width: 1680px; margin: 0 auto; padding: 20px 24px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  color: var(--muted); text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px; margin-bottom: 12px;
+}
+.panel-title .dot {
+  display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; margin-right: 8px; vertical-align: middle;
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+  color: var(--muted); text-transform: uppercase;
+  padding: 4px 8px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 5px 8px; border-bottom: 1px solid #21262d; font-size: 12px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.03); }
+.up   { color: var(--green); font-weight: 600; }
+.down { color: var(--red);   font-weight: 600; }
+.neutral { color: var(--muted); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+}
+.badge-green  { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+.badge-red    { background: rgba(248,113,113,0.15); color: var(--red);   border: 1px solid rgba(248,113,113,0.3); }
+.badge-yellow { background: rgba(251,191,36,0.15);  color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+.badge-blue   { background: rgba(96,165,250,0.15);  color: var(--blue);  border: 1px solid rgba(96,165,250,0.3); }
+.gauge-wrap { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+.gauge-num  { font-size: 40px; font-weight: 800; }
+.gauge-label { font-size: 12px; color: var(--muted); }
+.gauge-delta { font-size: 11px; margin-top: 2px; }
+.sentiment-bar-wrap { margin: 6px 0; }
+.sbar { height: 8px; border-radius: 4px; overflow: hidden;
+        display: flex; background: #21262d; }
+.sbar-bull    { background: var(--green); }
+.sbar-neutral { background: #6b7280; }
+.sbar-bear    { background: var(--red); }
+.sbar-labels  { display: flex; justify-content: space-between;
+                font-size: 11px; color: var(--muted); margin-top: 3px; }
+.bullet { display: block; padding: 3px 0; }
+.bullet::before { content: "• "; color: var(--blue); }
+.levels-chip {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 4px;
+  font-size: 12px; font-weight: 600; font-family: monospace;
+  margin: 2px;
+}
+.chip-r  { background: rgba(248,113,113,0.12); color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+.chip-s  { background: rgba(74,222,128,0.12);  color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+.chip-p  { background: rgba(251,191,36,0.12);  color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+.bias-box {
+  border-left: 4px solid var(--red);
+  background: rgba(248,113,113,0.06);
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  font-size: 13px; line-height: 1.7;
+}
+.bias-box.bullish { border-left-color: var(--green); background: rgba(74,222,128,0.06); }
+.bias-box.neutral-b { border-left-color: var(--yellow); background: rgba(251,191,36,0.06); }
+.st-row { border-bottom: 1px solid #21262d; padding: 7px 0; }
+.st-row:last-child { border-bottom: none; }
+.st-user  { color: var(--blue); font-size: 11px; font-weight: 600; }
+.st-body  { color: var(--text); font-size: 12px; margin-top: 2px; }
+.st-meta  { color: var(--muted); font-size: 10px; margin-top: 2px; }
+.wsb-row { padding: 7px 0; border-bottom: 1px solid #21262d; }
+.wsb-row:last-child { border-bottom: none; }
+.wsb-title { color: var(--text); font-size: 12px; }
+.wsb-meta  { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.wsb-flair {
+  display: inline-block; background: rgba(192,132,252,0.15);
+  color: var(--purple); border: 1px solid rgba(192,132,252,0.25);
+  border-radius: 3px; padding: 1px 6px; font-size: 10px; margin-right: 6px;
+}
+.trend-chip {
+  display: inline-block; margin: 3px;
+  padding: 3px 10px; border-radius: 14px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(96,165,250,0.1); color: var(--blue);
+  border: 1px solid rgba(96,165,250,0.2);
+}
+.regime-pill {
+  font-size: 13px; font-weight: 700;
+  padding: 6px 16px; border-radius: 20px;
+  display: inline-block; margin-bottom: 10px;
+}
+.regime-neg  { background: rgba(248,113,113,0.15); color: var(--red);   border: 1px solid rgba(248,113,113,0.3); }
+.regime-pos  { background: rgba(74,222,128,0.15);  color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+.bias-head { font-size:19px; font-weight:700; line-height:1.4; margin-bottom:14px; color:var(--text); }
+.bias-decisive { font-size:12px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase;
+  font-weight:600; padding:10px 14px; background:rgba(255,255,255,0.03); border-radius:8px;
+  border:1px solid var(--border); margin-bottom:14px; }
+.bias-decisive b { color:var(--yellow); font-size:15px; letter-spacing:0; text-transform:none;
+  margin-left:10px; font-weight:700; }
+.bias-split { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.bias-side { border-radius:8px; padding:14px 16px; font-size:14px; line-height:1.65; }
+.bias-side.up { background:rgba(74,222,128,0.07); border:1px solid rgba(74,222,128,0.28); }
+.bias-side.dn { background:rgba(248,113,113,0.07); border:1px solid rgba(248,113,113,0.28); }
+.bias-side-h { font-size:12px; font-weight:800; letter-spacing:.7px; text-transform:uppercase;
+  margin-bottom:8px; }
+.bias-side.up .bias-side-h { color:var(--green); }
+.bias-side.dn .bias-side-h { color:var(--red); }
+.legs { width:100%; border-collapse:collapse; font-size:13.5px; }
+.legs td { padding:5px 0; vertical-align:top; line-height:1.55; }
+.legs .lg-sym { width:46px; font-weight:800; font-size:11.5px; letter-spacing:.5px;
+  opacity:.85; padding-right:10px; white-space:nowrap; }
+.bias-killbar { background:rgba(248,113,113,0.10); border:1px solid rgba(248,113,113,0.35);
+  border-left:3px solid var(--red); border-radius:8px; padding:12px 16px; font-size:13.5px;
+  line-height:1.6; color:var(--text); }
+.bias-killbar b { color:var(--red); font-size:11px; letter-spacing:.7px; text-transform:uppercase;
+  display:block; margin-bottom:4px; }
+@media (max-width: 900px) { .bias-split { grid-template-columns:1fr; } }
+.oneliner { font-size:15px; background:rgba(96,165,250,0.08); border:1px solid rgba(96,165,250,0.35);
+  border-left:3px solid var(--blue); border-radius:8px; padding:12px 16px; margin-bottom:16px;
+  font-size:13.5px; line-height:1.6; color:var(--text); }
+.oneliner b { color:var(--blue); font-size:10.5px; letter-spacing:.6px; text-transform:uppercase;
+  display:block; margin-bottom:4px; }
+.scn { border:1px solid var(--border); border-radius:8px; padding:12px 14px; background:rgba(255,255,255,0.02); }
+.scn-h { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:8px; }
+.scn-n { font-size:12.5px; font-weight:700; color:var(--text); }
+.scn-p { font-size:15px; font-weight:800; color:var(--blue); white-space:nowrap; }
+.scn-bar { height:3px; background:var(--border); border-radius:2px; margin-bottom:10px; overflow:hidden; }
+.scn-bar i { display:block; height:100%; background:var(--blue); }
+.scn dl { margin:0; font-size:11.5px; line-height:1.55; }
+.scn dt { color:var(--muted); font-size:10px; letter-spacing:.5px; text-transform:uppercase; margin-top:6px; }
+.scn dd { margin:1px 0 0; color:var(--text); }
+.regime-neutral { background: rgba(251,191,36,0.15); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+.menthorq-placeholder {
+  color: var(--muted); font-size: 12px; font-style: italic;
+  padding: 10px 0; text-align: center;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.section-divider {
+  height: 1px; background: var(--border);
+  margin: 20px 0;
+}
+@media (max-width: 900px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-left">
+    <h1>⚡ DAILY TRADING BRIEFING</h1>
+    <div class="subtitle">NQ · ES · US Index Futures &nbsp;|&nbsp; 8:00 AM – 12:00 PM ET</div>
+  </div>
+  <div class="header-right">
+    <div class="session-countdown">Open in 5h 59m</div>
+    <div class="tag-gen">Thursday, December 03, 2026 &nbsp;|&nbsp; Generated 03:30 AM ET</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ── Market Status Banner ──────────────────────────────────────────────── -->
+<div style="margin-bottom:12px"><div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;padding:6px 14px;font-size:12px;color:#fbbf24">CME Futures Open &nbsp;|&nbsp; Thursday — Pre-market (NYSE opens 9:30 AM ET)</div></div>
+
+<div class="oneliner"><b>One-liner &mdash; panic-proof</b>ES 7446 and NQ 27560 decide the day — above both with 10Y under 5.03% you buy pullbacks, below them you sell rips into 7446/27560, and VIX over 20.0 kills every long regardless of price.</div>
+
+<!-- ── ROW A: TRADE PLAN (top of page, full width) ────────────────────────── -->
+<div class="panel" style="margin-bottom:16px">
+  <div class="panel-title"><span class="dot" style="background:#4ade80"></span>Session Bias &mdash; the trade plan</div>
+  <div class="bias-box neutral-b" style="padding:18px 20px"><div class="bias-head">Neutral into the open; ES 7446 and NQ 27560 decide direction.</div><div class="bias-decisive">Decisive level<b>ES 7446 | NQ 27560 | YM 51063 | SPX 7400 | SPY 740.00 | QQQ 661.50</b></div><div class="bias-split"><div class="bias-side up"><div class="bias-side-h">&#9650; Above &mdash; long plan</div><table class="legs"><tbody><tr><td class="lg-sym">ES</td><td>Buy 7446-7438 -&gt; 7475, stretch 7521. Stop 7428.</td></tr><tr><td class="lg-sym">NQ</td><td>Buy 27560-27530 -&gt; 27682, stretch 27932. Stop 27490.</td></tr><tr><td class="lg-sym">YM</td><td>Buy 51063-51020 -&gt; 51154, stretch 51517. Stop 50975.</td></tr><tr><td class="lg-sym">SPX</td><td>Buy 7400-7393 -&gt; 7428, stretch 7475. Stop 7383.</td></tr><tr><td class="lg-sym">SPY</td><td>Buy 740.00-739.20 -&gt; 744.50, stretch 747.50. Stop 738.20.</td></tr><tr><td class="lg-sym">QQQ</td><td>Buy 661.50-660.60 -&gt; 664.50, stretch 670.80. Stop 658.80.</td></tr></tbody></table></div><div class="bias-side dn"><div class="bias-side-h">&#9660; Below &mdash; short plan</div><table class="legs"><tbody><tr><td class="lg-sym">ES</td><td>Sell 7446-7454 -&gt; 7400, stretch 7375. Stop 7466.</td></tr><tr><td class="lg-sym">NQ</td><td>Sell 27560-27600 -&gt; 27350, stretch 27193. Stop 27640.</td></tr><tr><td class="lg-sym">YM</td><td>Sell 51063-51110 -&gt; 50982, stretch 50616. Stop 51165.</td></tr><tr><td class="lg-sym">SPX</td><td>Sell 7400-7408 -&gt; 7355, stretch 7329. Stop 7420.</td></tr><tr><td class="lg-sym">SPY</td><td>Sell 740.20-741.00 -&gt; 735.00, stretch 732.00. Stop 742.20.</td></tr><tr><td class="lg-sym">QQQ</td><td>Sell 661.50-663.00 -&gt; 657.00, stretch 650.00. Stop 664.80.</td></tr></tbody></table></div></div><div class="bias-killbar"><b>&#9940; Invalidation &mdash; kill switch</b>Longs dead if ES closes 15m under 7375 or VIX takes 20.0. Shorts dead if 10Y under 5.03% with NQ holding 27600.</div></div>
+  <div class="grid-2" style="margin-top:16px">
+    <div>
+      <div style="font-size:11px;color:#8b949e;margin-bottom:6px">Tactical framework</div>
+      <div style="font-size:13px;line-height:1.8"><span class="bullet">Do not trade the 03:30-08:00 window for continuation. In short gamma, London moves get retraced by the 09:30-09:45 candle; use the session to mark 27560 NQ / 7446 ES and wait.</span><span class="bullet">Two-engine rule: an ES break above 7446 toward 7475 is fade-favoured on first touch UNLESS 10Y slips under 5.03% while VIX holds under 17.8. One engine alone is rotation, not permission.</span><span class="bullet">Downside mirror: an NQ loss of 27300 is fade-favoured UNLESS VIX trades over 20.0 AND 10Y pushes above 5.10%. Price alone is a trap in negative gamma.</span><span class="bullet">ETF pair: SPY is the only positive-gamma book (+152.8mm 0-5DTE) — expect pinning 732-740, so sell 739.50-740.20 and buy 732.00-730.40 with tight stops. QQQ is deep negative gamma: do NOT fade it, trade momentum, 661.50 is the line, call wall 670.80 and put wall 650.00 are the targets, size half what you use on SPY.</span><span class="bullet">YM map is &quot;good&quot; confidence and full-coverage: 51063 pivot, 51154/51517 above, 50982/50616 below. Price sits on the pivot — no edge until it leaves. Respect that one high-priced component can detach YM from ES/NQ entirely.</span><span class="bullet">Ignore the MenthorQ block today — its NQ/ES/SPX strikes (29500, 7725, 7715) sit thousands of points away from traded price and are stale; all levels below are derived from the dealer_gamma engine and converted on the implied basis (ES +46.5 over SPX, NQ +372 over NDX).</span></div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:#8b949e;margin-bottom:6px">Location discipline &mdash; where to enter, where not to</div>
+      <div style="font-size:13px;line-height:1.7"><p style='margin:4px 0'>The entries ARE at the extremes: NQ 27193-27300 on the long side and 27560-27682 on the short side, ES 7375-7390 long and 7446-7475 short, SPY 730.40-732.00 long and 739.50-740.20 short. The entries are NOT where price sits right now — NQ 27513 and ES 7407 are mid-range, and in a short-gamma tape mid-range entries get chopped from both sides; chasing NQ after a 320-point overnight rally off 27193 has bad location math even if the direction proves right.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ROW 3a: Scenarios ──────────────────────────────────────────────────── -->
+<div class="panel" style="margin-bottom:16px">
+  <div class="panel-title"><span class="dot" style="background:#c084fc"></span>Scenarios &mdash; weighted, most likely first</div>
+  <div class="grid-3" style="gap:14px"><div class="scn"><div class="scn-h"><span class="scn-n">London lift fades into the NY open</span><span class="scn-p">45%</span></div><div class="scn-bar"><i style="width:45%"></i></div><dl><dt>Trigger</dt><dd>NQ rejects 27560-27610 during 03:30-08:00 ET while ES stays under 7446 and 10Y holds above 5.05%</dd><dt>Path</dt><dd>Slow bleed through the European session, ES back to 7375-7390 and NQ 27300-27350 by the 09:30-09:45 candle, with YM leading lower through 50982</dd><dt>Invalidation</dt><dd>ES reclaims 7446 on the 09:30-09:45 candle with VIX under 17.8</dd></dl></div><div class="scn"><div class="scn-h"><span class="scn-n">Short-gamma squeeze through the call wall</span><span class="scn-p">35%</span></div><div class="scn-bar"><i style="width:35%"></i></div><dl><dt>Trigger</dt><dd>10Y slips under 5.03% and VIX under 17.8 while ES holds 7407 and clears 7446</dd><dt>Path</dt><dd>Dealer hedging in negative gamma accelerates the move: ES 7475 then 7521, NQ 27682 toward 27932, QQQ 664.50 to 670.80 — fast and one-way</dd><dt>Invalidation</dt><dd>ES rejects 7475 twice or VIX turns green above 19.0</dd></dl></div><div class="scn"><div class="scn-h"><span class="scn-n">Extreme-fear air pocket</span><span class="scn-p">20%</span></div><div class="scn-bar"><i style="width:20%"></i></div><dl><dt>Trigger</dt><dd>NQ loses 27193 Globex low with VIX over 20.0 and 10Y above 5.10% — both engines</dd><dt>Path</dt><dd>ES through 7375 to the 7296 put-wall equivalent, NQ toward 27000, QQQ hunts the 650 put wall, YM to 50616</dd><dt>Invalidation</dt><dd>VIX back under 19 or ES reclaiming 7400 within 30 minutes of the break</dd></dl></div></div>
+</div>
+
+<!-- ── ROW C: Key Levels + Gamma (wide, side by side) ─────────────────────── -->
+<div class="grid-2" style="margin-bottom:16px">
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#fbbf24"></span>Key Levels &mdash; Index Complex</div>
+    
+    <table>
+      <thead><tr><th>Instrument</th><th>Support 2</th><th>Support 1</th>
+      <th>Pivot</th><th>Resistance 1</th><th>Resistance 2</th></tr></thead>
+      <tbody><tr><td>NQ</td><td><span class="levels-chip chip-s">27,193</span></td><td><span class="levels-chip chip-s">27,300</span></td><td><span class="levels-chip chip-p">27,560</span></td><td><span class="levels-chip chip-r">27,682</span></td><td><span class="levels-chip chip-r">27,932</span></td></tr><tr><td>ES</td><td><span class="levels-chip chip-s">7,296</span></td><td><span class="levels-chip chip-s">7,375</span></td><td><span class="levels-chip chip-p">7,446</span></td><td><span class="levels-chip chip-r">7,475</span></td><td><span class="levels-chip chip-r">7,521</span></td></tr><tr><td>YM</td><td><span class="levels-chip chip-s">50,616</span></td><td><span class="levels-chip chip-s">50,982</span></td><td><span class="levels-chip chip-p">51,063</span></td><td><span class="levels-chip chip-r">51,154</span></td><td><span class="levels-chip chip-r">51,517</span></td></tr><tr><td>SPX</td><td><span class="levels-chip chip-s">7,250</span></td><td><span class="levels-chip chip-s">7,329</span></td><td><span class="levels-chip chip-p">7,400</span></td><td><span class="levels-chip chip-r">7,428</span></td><td><span class="levels-chip chip-r">7,475</span></td></tr><tr><td>NDX</td><td><span class="levels-chip chip-s">26,820</span></td><td><span class="levels-chip chip-s">26,930</span></td><td><span class="levels-chip chip-p">27,187</span></td><td><span class="levels-chip chip-r">27,310</span></td><td><span class="levels-chip chip-r">27,560</span></td></tr><tr><td>SPY</td><td><span class="levels-chip chip-s">730.00</span></td><td><span class="levels-chip chip-s">732.00</span></td><td><span class="levels-chip chip-p">740.00</span></td><td><span class="levels-chip chip-r">744.50</span></td><td><span class="levels-chip chip-r">747.50</span></td></tr><tr><td>QQQ</td><td><span class="levels-chip chip-s">650.00</span></td><td><span class="levels-chip chip-s">655.50</span></td><td><span class="levels-chip chip-p">661.50</span></td><td><span class="levels-chip chip-r">664.50</span></td><td><span class="levels-chip chip-r">670.80</span></td></tr></tbody>
+    </table>
+    <div style="margin-top:10px;font-size:11px;color:#8b949e">
+      <span class="levels-chip chip-r">R</span> Resistance &nbsp;
+      <span class="levels-chip chip-p">P</span> Pivot &nbsp;
+      <span class="levels-chip chip-s">S</span> Support
+      &nbsp;&middot;&nbsp; fixed for the session (built from settled open interest)
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#f87171"></span>Gamma / Options Regime (SPX)</div>
+    
+    <table>
+      <thead><tr><th>Asset</th><th>Net GEX</th><th>0-5d</th><th>Net DEX</th>
+      <th>&gamma;flip</th><th>Call wall</th><th>Put wall</th>
+      <th>MQ CR0</th><th>MQ PS0</th><th>MQ 1-day band</th></tr></thead>
+      <tbody><tr><td>SPX</td><td><span class="down">-89M</span></td><td><span class="up">+27M</span></td><td><span class="up">+3.13B</span></td><td>7,475</td><td>7,400</td><td>7,250</td><td>7,725</td><td>7,700</td><td>7,618&ndash;7,731</td></tr><tr><td>NDX</td><td><span class="down">-1M</span></td><td><span class="up">+0M</span></td><td><span class="down">-0.43B</span></td><td>27,187</td><td>27,560</td><td>27,310</td><td>29,600</td><td>29,375</td><td>28,960&ndash;29,659</td></tr><tr><td>SPY</td><td><span class="up">+93M</span></td><td><span class="up">+0.15B</span></td><td><span class="down">-1.37B</span></td><td>756</td><td>740</td><td>730</td><td>772</td><td>765</td><td>760&ndash;772</td></tr><tr><td>QQQ</td><td><span class="down">-95M</span></td><td><span class="down">-0M</span></td><td><span class="up">+3.72B</span></td><td>686</td><td>680</td><td>650</td><td>728</td><td>705</td><td>705&ndash;722</td></tr></tbody>
+    </table>
+    <div style="font-size:10.5px;color:#8b949e;margin-top:8px">
+      Source: NOKEPA live (:8780) &middot; MenthorQ levels 2026-08-24 15:58. Net GEX dealer-signed (negative = dealers short
+      gamma, moves amplify); Net DEX dealer-signed.
+    </div>
+    <p style='margin:4px 0'>Dealers are short gamma almost everywhere that matters — SPX net GEX -88.8mm with spot 7361 sitting fully 114 points below the 7475 flip, QQQ -95.3mm with spot 660.57 miles under its 686 flip, NDX fractionally negative with spot 27141 just 46 points under the 27187 flip. That means hedging amplifies rather than dampens: expect range expansion, fast 30-40 handle ES impulses, and failed-breakout whipsaw around the walls; only SPY shows positive 0-5DTE GEX (+152.8mm) which will try to pin 734-740 and create the day&#x27;s one pocket of mean reversion.</p>
+    <div style="margin-top:12px">
+      <div style="font-size:11px;color:#8b949e;margin-bottom:6px">
+        Gamma and levels sourced from local engines (NOKEPA + MenthorQ via CDP).
+        The legacy menthorq.com WordPress scrape was retired 2026-07-31 &mdash;
+        MenthorQ now lives at dashboard.menthorq.io.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── ROW 3b: Session Playbook ───────────────────────────────────────────── -->
+<div class="panel" style="margin-bottom:16px">
+  <div class="panel-title"><span class="dot" style="background:#60a5fa"></span>Session Playbook &mdash; how to trade the levels above</div>
+  
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div style="font-size:11px;color:#8b949e;margin-bottom:6px">The two layers</div>
+        <div style="font-size:12px;line-height:1.7">
+          <span class="bullet"><b>Map (fixed all day):</b> MenthorQ EOD levels, built from
+          settled open interest at yesterday's close. Open interest cannot change during the
+          session &mdash; these strikes do not move. They tell you <i>where</i> price reacts.</span>
+          <span class="bullet"><b>Weather (moves constantly):</b> live gamma on that same open
+          interest. Gamma reprices with spot, time and IV, so intensity swings hard even though
+          no strike moved. It tells you <i>how</i> price reacts when it gets there.</span>
+          <span class="bullet"><b>Blind spot:</b> today's 0DTE volume creates positioning that
+          does not reach open interest until tomorrow. Your only proxies are the gamma sign and
+          the put/call volume ratio.</span>
+        </div>
+        <div style="font-size:11px;color:#8b949e;margin:14px 0 6px">The one number &mdash; today</div>
+        <div class="regime-pill regime-neg">SPX net GEX -89M</div>
+        <div style="font-size:12.5px;line-height:1.7;margin-top:8px">NEGATIVE GAMMA &rarr; dealers AMPLIFY. Breaks work. Trade <b>through</b> levels, trail the stop. Do not fade.</div>
+        <div style="font-size:11px;color:#8b949e;margin:14px 0 6px">Three rules</div>
+        <div style="font-size:12px;line-height:1.8">
+          <span class="bullet">Never trade against the gamma sign.</span>
+          <span class="bullet">The wall is the target, not the entry. Enter at the pivot, exit at the wall.</span>
+          <span class="bullet">Two losses = done for the session.</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#8b949e;margin-bottom:6px">The day (ET)</div>
+        <table><tbody><tr><td style="white-space:nowrap">9:30&ndash;9:45</td><td>Nothing. Let the range print.</td></tr><tr><td style="white-space:nowrap">9:45&ndash;10:00</td><td>Note which side of the pivot you are on. That is the bias.</td></tr><tr><td style="white-space:nowrap">10:00&ndash;11:30</td><td><b>The only real trading window.</b> Long above pivot toward the call wall; short below toward the put wall. Stop on the far side of the level you entered from.</td></tr><tr><td style="white-space:nowrap">11:30&ndash;13:30</td><td>Flat. Lunch has no edge.</td></tr><tr><td style="white-space:nowrap">13:30&ndash;15:00</td><td>Second leg only if the morning made a clean high or low. If it chopped, stay out.</td></tr><tr><td style="white-space:nowrap">15:00&ndash;15:45</td><td>Pin window. Nearest wall pulls price in. The only tested edge here (PF 1.79).</td></tr><tr><td style="white-space:nowrap">15:45&ndash;16:00</td><td>Flat.</td></tr></tbody></table>
+        <div style="font-size:10.5px;color:#8b949e;margin-top:10px;line-height:1.6">
+          For scalping do not read this page &mdash; put <code>ICT_GammaEdgeLevels</code> on the
+          ES/NQ chart. Same levels, refreshed every 5 minutes, plus SD-band touch probabilities.
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- ── ROW E: Market Snapshot + Fear/Greed + VIX ──────────────────────────── -->
+<div class="grid-3" style="margin-bottom:16px">
+
+  <div class="panel" style="grid-column: span 2">
+    <div class="panel-title"><span class="dot" style="background:#60a5fa"></span>Market Snapshot</div>
+    
+    <table>
+      <thead><tr>
+        <th>Instrument</th><th>Last</th><th>Chg</th><th>%</th>
+        <th>Session Hi</th><th>Session Lo</th>
+      </tr></thead>
+      <tbody><tr><td style="font-weight:600">NQ Futures</td><td style="font-family:monospace">27,513.25</td><td class="up">▲ 98.25</td><td class="up">+0.36%</td><td style="font-family:monospace;color:#8b949e">27,610.75</td><td style="font-family:monospace;color:#8b949e">27,193.00</td></tr><tr><td style="font-weight:600">ES Futures</td><td style="font-family:monospace">7,407.75</td><td class="down">▼ 7.00</td><td class="down">-0.09%</td><td style="font-family:monospace;color:#8b949e">7,424.75</td><td style="font-family:monospace;color:#8b949e">7,375.50</td></tr><tr><td style="font-weight:600">YM Futures</td><td style="font-family:monospace">51,096</td><td class="down">▼ 235</td><td class="down">-0.46%</td><td style="font-family:monospace;color:#8b949e">51,203</td><td style="font-family:monospace;color:#8b949e">51,011</td></tr><tr><td style="font-weight:600">VIX</td><td style="font-family:monospace">18.61</td><td class="up">▲ 0.23</td><td class="up">+1.25%</td><td style="font-family:monospace;color:#8b949e">18.61</td><td style="font-family:monospace;color:#8b949e">18.61</td></tr><tr><td style="font-weight:600">WTI Crude</td><td style="font-family:monospace">86.56</td><td class="down">▼ 0.43</td><td class="down">-0.49%</td><td style="font-family:monospace;color:#8b949e">87.54</td><td style="font-family:monospace;color:#8b949e">86.36</td></tr><tr><td style="font-weight:600">Gold</td><td style="font-family:monospace">3,681.9</td><td class="up">▲ 2.4</td><td class="up">+0.07%</td><td style="font-family:monospace;color:#8b949e">3,716.2</td><td style="font-family:monospace;color:#8b949e">3,662.9</td></tr><tr><td style="font-weight:600">DXY</td><td style="font-family:monospace">105.086</td><td class="up">▲ 0.250</td><td class="up">+0.24%</td><td style="font-family:monospace;color:#8b949e">105.097</td><td style="font-family:monospace;color:#8b949e">104.840</td></tr><tr><td style="font-weight:600">10Y Yield</td><td style="font-family:monospace">5.076</td><td class="up">▲ 0.022</td><td class="up">+0.44%</td><td style="font-family:monospace;color:#8b949e">0.000</td><td style="font-family:monospace;color:#8b949e">0.000</td></tr><tr><td style="font-weight:600">EUR/USD</td><td style="font-family:monospace">1.0819</td><td class="down">▼ 0.0025</td><td class="down">-0.23%</td><td style="font-family:monospace;color:#8b949e">1.0847</td><td style="font-family:monospace;color:#8b949e">1.0815</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#fbbf24"></span>Sentiment Gauges</div>
+    <div class="gauge-wrap">
+      <div>
+        <div class="gauge-num" style="color:#f87171">13</div>
+        <div class="gauge-label">Crypto Fear &amp; Greed</div>
+        <div style="font-size:9px;color:#8b949e;margin-top:2px">alternative.me &mdash; crypto, not equity</div>
+        <div class="gauge-delta" style="color:#f87171">Extreme Fear</div>
+        <div class="gauge-delta neutral">▲ 1 pts vs yesterday (Extreme Fear)</div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div style="font-size:11px;color:#8b949e;margin-bottom:4px">VIX LEVEL</div>
+      <div style="font-size:28px;font-weight:800;color:#4ade80">18.61</div>
+      <div class="up" style="font-size:12px">▲ +1.25%</div>
+      <div style="font-size:11px;color:#8b949e;margin-top:6px">
+        Below 25 — contained volatility
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <div style="font-size:11px;color:#8b949e;margin-bottom:4px">Gamma Regime</div>
+      <span class="regime-pill regime-neutral">NEGATIVE GAMMA — vol amplifying (SPX net GEX -89M)</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── ROW 2: Macro + Overnight ──────────────────────────────────────────── -->
+<div class="grid-2" style="margin-bottom:16px">
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#c084fc"></span>Macro & Geopolitical</div>
+    <span class="bullet">Yields are the whip hand: 10Y at 5.076% (+2.2bp) printing above the 5% line — equity multiple compression pressure stays on until that reverses, and every breakout attempt needs a yield engine, not just price.</span><span class="bullet">Dollar firm (DXY 105.09, +0.24%; EURUSD 1.0819, -0.23%) — tightening financial conditions at the margin, a headwind for the multinational-heavy Dow and a reason YM is the laggard overnight.</span><span class="bullet">Divergent tape: NQ +0.36% while ES -0.09% and YM -0.46%. That is not risk-on, that is index-level rotation into a handful of megacaps with the broad tape offered.</span><span class="bullet">Crude 86.56 (-0.49%) still elevated and gold 3681.9 holding near highs with VIX 18.61 (+1.25%) — a defensive mix under a nominally green Nasdaq print.</span>
+    <div style="margin-top:12px">
+      <div class="panel-title" style="margin-bottom:8px">Risk Events Today</div>
+      <span class="bullet">US weekly jobless claims 08:30 ET — the one datapoint that can move the 10Y off 5.076% before the NY open.</span><span class="bullet">10Y yield behaviour around 5.10%: a push through it kills any NQ breakout; a slip under 5.03% is the green light.</span><span class="bullet">European cash open 03:00-04:00 ET and the 05:00 ET EU data block — the usual source of the London fade in US futures.</span><span class="bullet">VIX 18.61 with a 1.25% bid: a move over 20 converts range trading into trend; under 17.5 and the squeeze case activates.</span><span class="bullet">Megacap single-stock headlines: NQ&#x27;s +0.36% versus YM&#x27;s -0.46% means one or two names are carrying the index, and one high-priced Dow component can move YM independently of ES/NQ.</span><span class="bullet">Month-start/quarter-positioning rebalance flow into the 09:30 open — pre-open prints are provisional.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#4ade80"></span>Overnight Price Action — NQ / ES</div>
+    <p style='margin:4px 0'>NQ has carved a wide 417-point Globex range (27193.00 low to 27610.75 high) and sits at 27513.25, in the upper third but rejected twice from the 27600 shelf, while ES is marginally red at 7407.75 inside a far tighter 7375.50-7424.75 band — a classic single-sector lift rather than a broad bid. YM is the tell at 51096, down 235 and pinned right on its dow_map pivot of 51063, meaning the price-weighted components are telling you the median stock is not participating. Into the 03:30-08:00 ET London window, treat NQ&#x27;s overnight strength as provisional: Globex volume is not a grade, and the only acceptance that counts is whether 27513-27560 survives the European cash open and into the 09:30-09:45 ET candle.</p>
+    <div class="section-divider"></div>
+    <div class="panel-title" style="margin-bottom:8px">CTA / Systematic Flow</div>
+    <p style='margin:4px 0'>Trend models are long-biased in Nasdaq and flat-to-short in Dow/breadth proxies, so a sustained ES close under 7375 would start flipping the S&amp;P book toward supply while NQ still needs a break of 27193 to trigger real systematic selling. With VIX 18.61 and rising, vol-target books are already de-grossing slowly rather than violently — the flow is a drip, not a flush, unless VIX takes 21.</p>
+  </div>
+
+</div>
+
+<!-- ── ROW D2: Sentiment read ─────────────────────────────────────────────── -->
+<div class="panel" style="margin-bottom:16px">
+  <div class="panel-title"><span class="dot" style="background:#8b949e"></span>Sentiment read</div>
+  <div style="font-size:13px;line-height:1.7"><p style='margin:4px 0'>CNN Fear &amp; Greed at 13 (Extreme Fear, up one tick from 12) with SPX put/call at 1.19 says retail is already hedged and maximally defensive — that is a condition, not a signal, and it makes downside air pockets less likely than the headlines suggest. Institutional positioning disagrees with the panic: SPX net DEX +3.13bn and QQQ +3.72bn show directional length still on the books, so the real risk today is a squeeze into the 7446-7475 ES zone that traps fresh shorts before any resolution lower.</p></div>
+</div>
+
+<!-- ── ROW 4: Retail Sentiment ────────────────────────────────────────────── -->
+<div class="grid-2" style="margin-bottom:16px">
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#60a5fa"></span>StockTwits — Bull/Bear Sentiment</div>
+    <div class="neutral">No data</div>
+    <div class="section-divider"></div>
+    <div class="panel-title" style="margin-bottom:8px">Trending on StockTwits Now</div>
+    <div><span class="trend-chip" title="84,232 watching">MSTR</span><span class="trend-chip" title="344,140 watching">ETH.X</span><span class="trend-chip" title="151,814 watching">BB</span><span class="trend-chip" title="62,152 watching">IONQ</span><span class="trend-chip" title="71,976 watching">CRM</span><span class="trend-chip" title="55,937 watching">QBTS</span><span class="trend-chip" title="6,314 watching">ARQQ</span><span class="trend-chip" title="17,424 watching">INFQ</span><span class="trend-chip" title="29,427 watching">BMNR</span><span class="trend-chip" title="32,172 watching">ALGO.X</span><span class="trend-chip" title="139,049 watching">COIN</span><span class="trend-chip" title="4,858 watching">BTC</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:#c084fc"></span>WallStreetBets — Hot Posts</div>
+    <div class="neutral">No posts fetched</div>
+  </div>
+
+</div>
+
+<!-- ── ROW 5: Top StockTwits Messages ─────────────────────────────────────── -->
+<div class="panel" style="margin-bottom:16px">
+  <div class="panel-title"><span class="dot" style="background:#60a5fa"></span>StockTwits — Top Messages (Most Liked)</div>
+  <div class="grid-3">
+    <div><div class="neutral">No messages fetched</div></div>
+    <div><div class="neutral">No messages fetched</div></div>
+    <div><div class="neutral">No messages fetched</div></div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<div style="text-align:center;color:#30363d;font-size:11px;padding:20px 0 32px">
+  Generated 03:30 AM ET &nbsp;|&nbsp;
+  Sources: Yahoo Finance · Alternative.me · StockTwits · Reddit WSB · MenthorQ · Anthropic Claude &nbsp;|&nbsp;
+  Not financial advice.
+</div>
+
+</div><!-- /container -->
+<!--ICT_SCLINK--><script>window.ICT_SCLINK=Object.assign({"bareFutures": true, "skip": ["BONDS", "BRENT", "CRYPTO", "DJI", "DJX", "DXY", "ENERGY", "ETFS", "FX", "GRAINS", "INDICES", "METALS", "NDX", "RATES", "SOFTS", "STOCKS", "TNX", "VVIX", "XSP"], "selectors": [], "headers": null},window.ICT_SCLINK||{});
+/* ICT_SCLink.js - makes every symbol on a report page a link to the Sierra Chart review chartbook.
+   Inlined into pages by sclink_inject.py. Finds symbols in:
+     1. any element with data-sc="TICKER"            (explicit, always wins)
+     2. table columns whose header is Symbol / Ticker / Sym / Underlying / Asset / Instrument / Root /
+        Contract / Market / Stock / Name (plural ok)   (automatic)
+     3. elements with class "sc-sym"
+   The link carries the page's own ticker (AAPL, /NQ, NQ1!, SPX ...); ICT_SCLink.py maps it to the SC symbol.
+   Re-runs when the page redraws itself (live dashboards). Display only. */
+(function () {
+  if (window.__ictScLink) return; window.__ictScLink = 1;
+  var CFG = Object.assign({ bareFutures: false, maxLen: 12 }, window.ICT_SCLINK || {});
+  var HDR = CFG.headers ? new RegExp(CFG.headers, 'i')       // page-specific: only these column headers
+          : /^(symbol|sym|ticker|underlying|asset|instrument|root|contract|market|stock|etf|name|future|underlier)s?\b/i;
+  var TOK = /^([A-Z0-9]{1,4}[FGHJKMNQUVXZ]\d{1,2}_FUT_[A-Z]+|[A-Z]{1,6}-NQTV|[\/@$^]?[A-Za-z][A-Za-z0-9]{0,5}(?:[.\-][A-Za-z])?(?:1!|=F)?)/;
+  var SKIP = { TOTAL: 1, ALL: 1, SUM: 1, CASH: 1, NONE: 1, NA: 1, AVG: 1, MEAN: 1, OTHER: 1, OTHERS: 1 };
+  (CFG.skip || []).forEach(function (s) { SKIP[String(s).toUpperCase()] = 1; });
+  var css = document.createElement('style');
+  css.textContent = 'a.ict-scl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}' +
+                    'a.ict-scl:hover{color:#7cc4ff;border-bottom-color:#7cc4ff}';
+  (document.head || document.documentElement).appendChild(css);
+
+  function href(t) { return 'ictsc://open?sym=' + encodeURIComponent(t) + (CFG.bareFutures ? '&fut=1' : ''); }
+  function mk(t, label) {
+    var a = document.createElement('a');
+    a.className = 'ict-scl'; a.href = href(t); a.title = 'Open ' + t + ' in Sierra Chart'; a.textContent = label;
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    return a;
+  }
+  function token(text) {
+    var s = (text || '').replace(/^\s+/, '');
+    var m = s.match(TOK);
+    if (!m) return null;
+    var t = m[1];
+    var nxt = s.charAt(t.length);
+    if (nxt && /[A-Za-z0-9]/.test(nxt)) return null;                // part of a longer word
+    if (t.length > CFG.maxLen || SKIP[t.toUpperCase()]) return null;
+    if (/[a-z]/.test(t) && t !== t.toUpperCase() && !/^[\/@$^]/.test(t)) return null;   // "Apple", "Total"
+    return t;
+  }
+  function wrapFirst(el, t) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var i = n.nodeValue.indexOf(t);
+      if (i < 0) continue;
+      var after = n.splitText(i); after.splitText(t.length);
+      after.parentNode.replaceChild(mk(t.toUpperCase(), t), after);
+      return true;
+    }
+    return false;
+  }
+  function doCell(el) {
+    if (el.dataset.scl || el.querySelector('a')) { el.dataset.scl = 1; return; }
+    el.dataset.scl = 1;
+    var t = token(el.textContent);
+    if (t) wrapFirst(el, t);
+  }
+  function scan() {
+    document.querySelectorAll('[data-sc]:not([data-scl])').forEach(function (el) {
+      el.dataset.scl = 1;
+      if (el.closest('a')) return;
+      if (el.tagName === 'A') { el.href = href(el.dataset.sc); el.classList.add('ict-scl'); return; }
+      var a = mk(el.dataset.sc, ''); while (el.firstChild) a.appendChild(el.firstChild); el.appendChild(a);
+    });
+    document.querySelectorAll(['.sc-sym'].concat(CFG.selectors || []).map(function (s) { return s + ':not([data-scl])'; }).join(','))
+      .forEach(doCell);
+    document.querySelectorAll('table').forEach(function (tb) {
+      var head = tb.tHead && tb.tHead.rows.length ? tb.tHead.rows[tb.tHead.rows.length - 1] : tb.rows[0];
+      if (!head) return;
+      var cols = [], x = 0;
+      Array.prototype.forEach.call(head.cells, function (c) {
+        if (HDR.test((c.textContent || '').trim())) cols.push(x);
+        x += c.colSpan || 1;
+      });
+      if (!cols.length) return;
+      Array.prototype.forEach.call(tb.rows, function (r) {
+        if (r === head || (r.parentNode && r.parentNode.tagName === 'THEAD')) return;
+        var x = 0;
+        Array.prototype.forEach.call(r.cells, function (c) {
+          if (cols.indexOf(x) >= 0 && c.tagName === 'TD' && (c.colSpan || 1) === 1) doCell(c);   // colspan = group heading
+          x += c.colSpan || 1;
+        });
+      });
+    });
+  }
+  var timer = null;
+  function later() { if (!timer) timer = setTimeout(function () { timer = null; scan(); }, 250); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+  new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script></body>
+</html>
